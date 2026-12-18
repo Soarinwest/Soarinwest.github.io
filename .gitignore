@@ -1,0 +1,40 @@
+# Allowlist: this repository is public, so ignore everything by default
+# and re-include only what GitHub Pages and the repo docs need.
+# Adding a page or a new asset type? Add it here too.
+/*
+
+# Repository and GitHub Pages config
+!/.gitignore
+!/.gitattributes
+!/.nojekyll
+!/CNAME
+!/robots.txt
+!/sitemap.xml
+
+# Pages
+!/index.html
+!/projects.html
+!/research.html
+!/art.html
+!/resume.html
+!/404.html
+
+# Documentation
+!/README.md
+!/CLAUDE.md
+!/docs/
+/docs/*
+!/docs/*.md
+
+# Site assets, by file type only (keeps out source files, notes, OS junk)
+!/assets/
+/assets/**
+!/assets/**/
+!/assets/**/*.css
+!/assets/**/*.js
+!/assets/**/*.svg
+!/assets/**/*.png
+!/assets/**/*.jpg
+!/assets/**/*.webp
+!/assets/**/*.woff2
+!/assets/fonts/*-LICENSE.txt
