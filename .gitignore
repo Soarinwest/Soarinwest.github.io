@@ -19,12 +19,9 @@
 !/resume.html
 !/404.html
 
-# Documentation
+# Documentation (docs/ stays local: maintainer notes, not for the public)
 !/README.md
 !/CLAUDE.md
-!/docs/
-/docs/*
-!/docs/*.md
 
 # Site assets, by file type only (keeps out source files, notes, OS junk)
 !/assets/
