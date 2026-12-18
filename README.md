@@ -26,4 +26,6 @@ Pushing to `main` publishes the site through GitHub Pages (source: `main`, `/`).
 
 ## Rights
 
-No license has been selected for the site's code, writing, or artwork. The fonts in `assets/fonts/` are under the SIL Open Font License.
+- **Code** (HTML markup, CSS, JavaScript): [MIT License](LICENSE).
+- **Content** (writing, résumé, artwork, and the tree-ring mark): © Soren West Donisvitch, all rights reserved.
+- **Third-party material** keeps its own terms: the fonts (SIL OFL), the FEMC/UVM application screenshots, and the public Atlas data. See [LICENSE](LICENSE) for details.

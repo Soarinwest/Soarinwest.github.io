@@ -21,6 +21,7 @@
 
 # Documentation. CLAUDE.md, .claude/ and docs/ stay local on purpose.
 !/README.md
+!/LICENSE
 
 # Site assets, by file type only (keeps out source files, notes, OS junk)
 !/assets/

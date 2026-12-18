@@ -1,0 +1,52 @@
+This repository contains material under different terms.
+
+1. CODE: MIT License
+
+   The website's code is licensed under the MIT License below. "Code" means
+   the HTML markup structure, the stylesheets (assets/*.css), and the scripts
+   (assets/*.js). The MIT License does not cover the text, images, or artwork
+   that this code displays, even where they appear inside an HTML file.
+
+2. CONTENT: All rights reserved
+
+   All other material is Copyright (c) Soren West Donisvitch. All rights
+   reserved. This includes the writing, résumé, project and research
+   descriptions, the artwork in assets/art/, the images assets/social.jpg and
+   assets/projects/forest-mapping-architecture.webp, and the tree-ring mark
+   (assets/rings.svg, assets/apple-touch-icon.png). It may not be reproduced,
+   modified, or redistributed without written permission.
+
+3. THIRD-PARTY MATERIAL
+
+   The following keep their own terms and are not licensed by this file:
+   - Fonts in assets/fonts/ (Fraunces, Manrope): SIL Open Font License 1.1.
+     See the license files alongside them.
+   - Screenshots assets/projects/vermont-indicators-dashboard.webp and
+     assets/projects/nefin-visualization.webp: these depict applications of
+     the Forest Ecosystem Monitoring Cooperative / University of Vermont.
+   - The Forest Health Atlas figures in assets/atlas.js and the state
+     outlines in index.html: these come from public third-party sources.
+
+--------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Soren West Donisvitch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
