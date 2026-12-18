@@ -17,20 +17,12 @@ Open <http://localhost:8000>. Edit the HTML, CSS, and JS directly, then reload.
 ```text
 index.html  projects.html  research.html  art.html  resume.html  404.html
 assets/      styles.css, soren.css, *.js, rings.svg, fonts/, art/, projects/
-docs/        ARCHITECTURE.md  ASSETS.md  DEPLOYMENT.md  VALIDATION.md
 CNAME  robots.txt  sitemap.xml  .nojekyll
 ```
 
 ## Deployment
 
-Pushing to `main` publishes the site through GitHub Pages (source: `main`, `/`). For first-time setup, DNS, HTTPS, and rollback, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-## Documentation
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): pages, scripts, dependencies, and how to update content
-- [docs/ASSETS.md](docs/ASSETS.md): artwork inventory, image provenance, derivative procedure
-- [docs/VALIDATION.md](docs/VALIDATION.md): test results and known limitations
-- [CLAUDE.md](CLAUDE.md): rules for AI coding assistants working on this repository
+Pushing to `main` publishes the site through GitHub Pages (source: `main`, `/`). The custom domain is set by `CNAME`.
 
 ## Rights
 

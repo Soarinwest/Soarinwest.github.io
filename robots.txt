@@ -1,6 +1,4 @@
 User-agent: *
-Disallow: /docs/
 Disallow: /README.md
-Disallow: /CLAUDE.md
 
 Sitemap: https://sorenwestdonisvitch.com/sitemap.xml
