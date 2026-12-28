@@ -29,7 +29,7 @@ const examples = {"2024": {"": ["NY", 2186.57, 19.9, -74.67347, 41.40665], "VT":
     });
     const sum = totals.reduce((a,b) => a+b);
     const bars = totals.map((v,i) => `<div class="fha-row"><span>${['Moderate','High','Very high'][i]}</span><b>${fmt(v)} ac</b><meter min="0" max="${sum}" value="${v}" aria-label="${['Moderate','High','Very high'][i]} tier share"></meter></div>`).join('');
-    panel.querySelector('#fha-result').innerHTML = `<p class="eyebrow">${area.selectedOptions[0].text} · ${year}</p><h3>${fmt(sum)} acres</h3><p>in ${fmt(count)} disturbance patches</p>${bars}`;
+    panel.querySelector('#fha-result').innerHTML = `<p class="fha-scope">${area.selectedOptions[0].text}, ${year}</p><h3>${fmt(sum)} acres</h3><p>in ${fmt(count)} disturbance patches</p>${bars}`;
     const [x,y] = fhaCenters[state] || [-73.355,44.295];
     const zoom = {NY:5.8,ME:6,VT:7,NH:7,MA:7,CT:7.5,RI:8};
     link.href = base + '?year=' + year + (state ? '&area='+state : '') + '#map=' + (zoom[state] || 5.94) + '/' + y + '/' + x;
@@ -37,7 +37,7 @@ const examples = {"2024": {"": ["NY", 2186.57, 19.9, -74.67347, 41.40665], "VT":
     const pin = map.querySelector('#fha-pin');
     pin.setAttribute('cx',(lon+80.45)*40);
     pin.setAttribute('cy',(47.9-lat)*55);
-    map.querySelector('#fha-example b').textContent = 'Example patch · '+code+' · '+fmt(acres)+' acres';
+    map.querySelector('#fha-example b').textContent = 'Example patch in ' + area.querySelector(`option[value="${code}"]`).text + ': ' + fmt(acres) + ' acres';
     map.querySelector('#fha-example p').textContent = 'Average greenness was '+deficit.toFixed(1)+'% below normal.';
     if (patch) link.hash = 'map=11/'+lat+'/'+lon;
     if (!live.hidden) {

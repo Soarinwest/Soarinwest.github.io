@@ -35,3 +35,5 @@
 !/assets/**/*.webp
 !/assets/**/*.woff2
 !/assets/fonts/*-LICENSE.txt
+# Camera-named originals never ship; only descriptively named derivatives do
+/assets/**/IMG_*
