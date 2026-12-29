@@ -4,7 +4,6 @@
 @media screen{
 :root{--serif:Fraunces,Georgia,serif;--sans:Manrope,system-ui,sans-serif;--forest-dark:#0a2023;--forest:#174644;--paper:#f7f5ec;--ink:#112c2b;--moss:#daee9d;--muted:#445e5a;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 h1,h2,.thesis-feature h3{font-weight:370;letter-spacing:-.04em;text-wrap:balance}
-h1 em,h2 em{color:#38685e}
 .brand{font-size:17px;font-weight:650;letter-spacing:-.04em}
 .ring-symbol{width:43px;height:43px;flex-shrink:0}
 .eyebrow,.location,.art-switch a span,.period,.pub-type{font:500 12px/1.5 var(--mono);letter-spacing:.095em;text-transform:uppercase}
@@ -117,3 +116,16 @@ h1 em,h2 em{color:#38685e}
 .lab-pair .inline-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px 24px}
 .lab-pair .eyebrow{margin-bottom:9px}
 @media(max-width:760px){.lab-pair{grid-template-columns:1fr;gap:38px}.side-lab{padding:34px 0 50px}}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
+
+/* Résumé header portrait (screen only). The white-background headshot is multiplied into the card so its backdrop
+   disappears; the -19px bottom margin is .resume-header's padding-bottom in styles.css, so the shoulders rest on the rule.
+   The header's text becomes grid items (display: contents) so on phones the name keeps the full width and the portrait
+   sits beside the role and contact lines. */
+.resume-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:24px}
+.resume-header>div{display:contents}
+.resume-portrait{grid-area:1/2/4;align-self:end;width:clamp(96px,40px + 8vw,120px);margin-bottom:-19px;mix-blend-mode:multiply}
+@media(max-width:680px){.resume-header{column-gap:16px}.resume-header h1{grid-column:1/-1}.resume-portrait{grid-row:2/4;width:84px}}
+@media(max-width:359px){.resume-portrait{width:72px}}
+@media(forced-colors:active){.resume-portrait{mix-blend-mode:normal}}
+@media print{.resume-header{display:block}.resume-portrait{display:none}}

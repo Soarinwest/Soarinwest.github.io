@@ -1,0 +1,94 @@
+/* The master's thesis experimental design, shown in the homepage's lead study and in the thesis case study on
+   projects.html. Self-contained, so it reads the same under either page's stylesheet. FIA and NEFIN keep one colour
+   each, checked for colour-blind separation and 3:1 contrast on both papers, and every number is also printed.
+   Narrow first: the base styles fit a 320 px phone and container queries widen them. The query limits are in em of
+   the figure's own 14 px text, so enlarged text falls back to a narrower arrangement instead of overflowing. */
+figure.xd { --xd-ink: #112c2b; --xd-muted: #445e5a; --xd-rule: #cdd5cc; --xd-fia: #00897b; --xd-nefin: #a8742a;
+  container-type: inline-size; margin: 0; color: var(--xd-ink); font: 400 14px/1.45 Manrope, system-ui, sans-serif; }
+figure.xd p, figure.xd dl, figure.xd dd { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.xd-fia { color: var(--xd-fia); }
+.xd-nefin { color: var(--xd-nefin); }
+.xd .xd-q { max-width: 40ch; font: 400 clamp(20px, 2vw, 25px)/1.22 Fraunces, Georgia, serif; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: break-word; }
+.xd-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 14px; padding-top: 18px; border-top: 2px solid var(--xd-ink); }
+.xd .xd-head { font-weight: 650; line-height: 1.3; }
+.xd-head span, .xd-matrix thead span { display: block; margin-top: 2px; color: var(--xd-muted); font-size: 13px; font-weight: 500; }
+.xd-head span, .xd .xd-key, .xd .xd-metrics dd { text-wrap: balance; }
+
+/* Six models: training sets down, imagery across. At very large text the table scrolls inside its box. */
+.xd-models { position: relative; overflow-x: auto; } /* relative: it also holds the cells' hidden screen-reader text */
+.xd-matrix { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.xd-matrix caption { margin-bottom: 12px; text-align: left; }
+.xd-matrix th { text-align: left; vertical-align: top; }
+.xd-matrix thead th { padding: 0 4px 10px; vertical-align: bottom; font-weight: 650; line-height: 1.3; }
+.xd-matrix thead th:first-child { padding: 0 10px 10px 0; }
+.xd-matrix thead th + th, .xd-matrix .xd-group { padding-left: 9px; } /* in line with the text in the cells */
+.xd-matrix thead tr:last-child th + th { white-space: nowrap; } /* Sentinel-2 never breaks at its hyphen */
+.xd-matrix thead tr:last-child th + th span { white-space: normal; }
+.xd-matrix thead .xd-set { display: flex; margin: 0; }
+.xd-matrix thead .xd-set span { display: inline; margin: 0; }
+.xd-matrix thead tr:last-child { border-bottom: 1px solid var(--xd-ink); }
+.xd-matrix .xd-group { padding-bottom: 6px; color: var(--xd-muted); font-weight: 500; }
+.xd-matrix thead span, .xd-matrix .xd-group { font-size: 12px; }
+.xd-matrix tbody tr { border-bottom: 1px solid var(--xd-rule); }
+.xd-matrix tbody tr:last-child { border-bottom-color: var(--xd-ink); }
+.xd-matrix tbody th { width: 40%; padding: 12px 10px 13px 0; font-weight: 400; }
+.xd-matrix td { padding: 10px 3px 11px; color: var(--xd-muted); vertical-align: top; white-space: nowrap; }
+.xd-cell { display: block; padding: 5px 6px; border-radius: 2px; background: #e3e9e2; color: var(--xd-ink); font-size: 13px; }
+.xd-set { display: flex; justify-content: space-between; gap: 10px; font-weight: 650; }
+.xd-prec { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--xd-muted); font-size: 13px; line-height: 1.3; }
+.xd-prec svg { flex: none; width: 15px; height: 15px; }
+/* Each bar is a share of the 7,662 pooled plots, drawn over a hairline track of the full width */
+.xd-bar { display: flex; gap: 2px; height: 6px; margin-top: 9px; background: linear-gradient(var(--xd-rule), var(--xd-rule)) 0 50% / 100% 1px no-repeat; }
+.xd-bar i { background: currentColor; }
+.xd .xd-key { margin-top: 10px; color: var(--xd-muted); font-size: 13px; }
+
+/* Validation and evaluation */
+.xd-tests { display: grid; gap: 22px; align-content: start; }
+.xd-tests > div { padding-top: 12px; border-top: 1px solid var(--xd-rule); }
+.xd-folds { display: grid; grid-template-columns: repeat(5, 14px); gap: 4px; margin-top: 10px; } /* ten spatial blocks, one held out */
+.xd-folds i { box-sizing: border-box; height: 14px; border: 1px solid #768a84; border-radius: 2px; }
+.xd-folds i:nth-child(4) { border-color: var(--xd-ink); background: var(--xd-ink); }
+.xd-dots { --p: 9px; display: flex; gap: 10px; margin-top: 10px; color: var(--xd-muted); font-size: 12px; text-align: center; }
+.xd-dots i { display: block; width: calc(7 * var(--p)); height: calc(5 * var(--p)); margin-bottom: 4px; background: radial-gradient(circle closest-side, var(--xd-nefin) 74%, transparent 80%) 0 0 / var(--p) var(--p); }
+.xd-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 14px; }
+.xd-metrics dt { font-weight: 500; }
+.xd .xd-metrics dd { color: var(--xd-muted); font-size: 13px; line-height: 1.35; }
+figure.xd figcaption { max-width: 70ch; margin-top: 18px; color: var(--xd-muted); font: italic 400 15px/1.5 Fraunces, Georgia, serif; }
+
+@container (width >= 25.7em) { .xd-dots { --p: 10px; gap: 12px; } }
+@container (width >= 30em) {
+  .xd-matrix thead th:first-child { padding-right: 16px; }
+  .xd-matrix thead th + th, .xd-matrix .xd-group { padding-left: 13px; }
+  .xd-matrix thead span, .xd-matrix .xd-group { font-size: 13px; }
+  .xd-matrix tbody th { width: 46%; padding-right: 16px; }
+  .xd-matrix td { padding-inline: 4px; }
+  .xd-cell { padding: 6px 9px; font-size: 14px; }
+}
+@container (42.86em <= width < 58.57em) {
+  .xd-tests { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 32px; }
+  .xd-tests > .xd-eval { grid-column: 1 / -1; }
+  .xd-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (width >= 58.57em) {
+  .xd-body { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 48px; }
+  .xd-tests > div:first-child { padding-top: 0; border-top: 0; } /* level with the matrix caption */
+}
+
+/* Where it sits */
+.study.lead .xd { grid-column: 4 / -1; margin-top: clamp(36px, 4vw, 52px); }
+.case-content .xd { margin: 24px 0 28px; }
+.case-content .xd figcaption { font: 400 13px/1.5 Manrope, system-ui, sans-serif; } /* like the page's other captions */
+@media (max-width: 1100px) { .study.lead .xd { grid-column: 1 / -1; } } /* the lead's text moves to the first column here */
+@media (max-width: 760px) { .study.lead .xd { margin-top: 30px; } }
+
+@media (forced-colors: active) {
+  .xd-bar i, .xd-folds i:nth-child(4) { forced-color-adjust: none; background: CanvasText; }
+  .xd-bar { forced-color-adjust: none; background-image: linear-gradient(GrayText, GrayText); }
+  .xd-folds i { border-color: CanvasText; }
+  .xd-dots i { forced-color-adjust: none; background-image: radial-gradient(circle closest-side, CanvasText 74%, transparent 80%); }
+  .xd-prec svg { color: CanvasText; }
+}
+@media print {
+  .xd-bar, .xd-bar i, .xd-folds i, .xd-dots i, .xd-prec svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  figure.xd, .xd-models, .xd-tests > div { break-inside: avoid; } /* whole where it fits; split between its parts where it cannot */
+}

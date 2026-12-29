@@ -15,11 +15,13 @@
   <meta property="og:image" content="https://sorenwestdonisvitch.com/assets/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Soren Donisvitch, data scientist and engineer, beside a forest artwork from Ethereal Ecosystems">
+  <meta property="og:image:alt" content="Black-and-white portrait of Soren Donisvitch in a dark blazer and open-collared white shirt, beside his name and the words Data scientist and engineer">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/rings.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/thesis-design.css">
   <script defer src="assets/atlas.js"></script>
   <script defer src="assets/forest.js"></script>
   <script type="application/ld+json">
@@ -55,17 +57,20 @@
       <img id="forest" class="opening-art" src="assets/art/art3-1.jpg" width="1024" height="1024" fetchpriority="high" alt="Glowing threads weave between the trunks of a dark forest">
       <div class="shell opening-inside">
         <div class="opening-copy">
-          <h1 id="soren">Soren <em>Donisvitch</em></h1>
+          <h1 id="soren">Soren <span>Donisvitch</span></h1>
           <p class="profession">Data scientist and engineer</p>
           <p class="intro">I started out measuring trees in Maine. Now I build models, databases and interactive maps at the University of Vermont to track how forests change across the Northeast.</p>
           <p class="opening-links"><a href="#atlas">Explore the Forest Health Atlas</a><a href="#about">About me</a></p>
         </div>
         <div class="art-switch">
-          <a href="art.html#series-3"><em>Ethereal Ecosystems</em><span>My digital artwork, 2024</span></a>
-          <div role="group" aria-label="Choose artwork from Ethereal Ecosystems" hidden>
-            <button type="button" aria-label="Carbon" aria-pressed="true" title="Carbon"><img alt="" width="128" height="128" src="assets/art/swatch/art3-1.jpg"></button>
-            <button type="button" aria-label="Water" aria-pressed="false" title="Water"><img alt="" width="128" height="128" src="assets/art/swatch/art3-2.jpg"></button>
-            <button type="button" aria-label="Roots" aria-pressed="false" title="Roots"><img alt="" width="128" height="128" src="assets/art/swatch/art3-3.jpg"></button>
+          <div class="art-label">
+            <a href="art.html#series-3"><em>Ethereal Ecosystems</em><span>My digital artwork, 2024</span></a>
+            <span class="art-name">Carbon</span>
+          </div>
+          <div role="group" aria-label="Choose artwork from Ethereal Ecosystems">
+            <button type="button" aria-label="Carbon" aria-pressed="true" title="Carbon" data-src="assets/art/art3-1.jpg" data-alt="Glowing threads weave between the trunks of a dark forest"><img alt="" width="128" height="128" src="assets/art/swatch/art3-1.jpg"></button>
+            <button type="button" aria-label="Water" aria-pressed="false" title="Water" data-src="assets/art/art3-2.jpg" data-alt="A stream winds above translucent layers of blue water in a forest"><img alt="" width="128" height="128" src="assets/art/swatch/art3-2.jpg"></button>
+            <button type="button" aria-label="Roots" aria-pressed="false" title="Roots" data-src="assets/art/art3-3.jpg" data-alt="A cutaway shows tree roots extending deep into the forest soil"><img alt="" width="128" height="128" src="assets/art/swatch/art3-3.jpg"></button>
           </div>
         </div>
       </div>
@@ -83,7 +88,7 @@
         <div id="fha-panel" hidden>
           <div class="fha-controls">
             <div role="group" aria-label="Growing season"><button type="button" data-year="2024">2024</button><button type="button" data-year="2025">2025</button><button type="button" data-year="2026">2026</button></div>
-            <label>Area <span class="area-picker"><span aria-hidden="true" id="area-name">All seven states</span><select id="fha-area"><option value="">All seven states</option><option value="CT">Connecticut</option><option value="MA">Massachusetts</option><option value="ME">Maine</option><option value="NH">New Hampshire</option><option value="NY">New York</option><option value="RI">Rhode Island</option><option value="VT">Vermont</option></select></span></label>
+            <label>Area <span class="area-picker"><span aria-hidden="true" id="area-name">All seven states</span><select id="fha-area" autocomplete="off"><option value="">All seven states</option><option value="CT">Connecticut</option><option value="MA">Massachusetts</option><option value="ME">Maine</option><option value="NH">New Hampshire</option><option value="NY">New York</option><option value="RI">Rhode Island</option><option value="VT">Vermont</option></select></span></label>
             <button id="fha-switch" type="button">Load live Atlas</button>
           </div>
           <div id="fha-overview">
@@ -122,20 +127,41 @@
         <p class="note"><b>2026</b> Master’s thesis, University of Vermont</p>
         <div class="study-text">
           <h3><a href="projects.html#thesis">Which forest plots should train a biomass model?</a><span class="sr-only"> (master’s thesis, 2026)</span></h3>
-          <p>For my master’s thesis, I trained six models to see how much the choice of forest inventory and satellite resolution mattered when estimating biomass.</p>
+          <p>For my master’s thesis, I investigated how training data composition, sampling bias, and spatial uncertainty affect model generalization, using forest biomass estimation as the application.</p>
           <p class="tools">R, random forests, spatial cross-validation</p>
         </div>
-        <figure class="design">
-          <table>
-            <caption class="sr-only">Experimental design: each of three training sets paired with each of two imagery resolutions</caption>
-            <thead><tr><td></td><th scope="col">Sentinel-2 <span>10&nbsp;m</span></th><th scope="col">MODIS <span>250&nbsp;m</span></th></tr></thead>
-            <tbody>
-              <tr><th scope="row">FIA only</th><td><i aria-hidden="true"></i><span class="sr-only">One model</span></td><td><i aria-hidden="true"></i><span class="sr-only">One model</span></td></tr>
-              <tr><th scope="row">NEFIN only</th><td><i aria-hidden="true"></i><span class="sr-only">One model</span></td><td><i aria-hidden="true"></i><span class="sr-only">One model</span></td></tr>
-              <tr><th scope="row">Pooled</th><td><i aria-hidden="true"></i><span class="sr-only">One model</span></td><td><i aria-hidden="true"></i><span class="sr-only">One model</span></td></tr>
-            </tbody>
-          </table>
-          <figcaption class="caption">Six random forests, one for each training set and imagery pairing. All six were tested on the same 140 withheld NEFIN plots.</figcaption>
+        <figure class="xd">
+          <p class="xd-q">Does training data representativeness matter more than spatial precision for predictive model performance?</p>
+          <div class="xd-body">
+            <div class="xd-models">
+              <table class="xd-matrix">
+                <caption class="xd-head">Six random forest regressions <span>500 trees each, with consistent hyperparameter settings</span></caption>
+                <thead><tr><td></td><th scope="col" colspan="2" class="xd-group">Imagery, at modeling resolution</th></tr><tr><th scope="col"><span class="xd-set">Training data <span>Plots</span></span></th><th scope="col">Sentinel-2 <span>10&nbsp;m</span> <span>15 predictors</span></th><th scope="col">MODIS <span>250&nbsp;m</span> <span>17 predictors</span></th></tr></thead>
+                <tbody>
+                      <tr><th scope="row"><span class="xd-set">FIA only <span>7,345<span class="sr-only"> plots</span></span></span> <span class="xd-prec"><svg class="xd-fia" width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.5" fill="currentColor"/><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.6 1.4"/></svg>Fuzzed coordinates</span><span class="xd-bar" aria-hidden="true"><i class="xd-fia" style="width:95.86%"></i></span></th><td><span class="xd-cell" aria-hidden="true">7,345 × 15</span> <span class="sr-only">Sentinel-2 model: 7,345 plots, 15 predictors</span></td><td><span class="xd-cell" aria-hidden="true">7,345 × 17</span> <span class="sr-only">MODIS model: 7,345 plots, 17 predictors</span></td></tr>
+                      <tr><th scope="row"><span class="xd-set">NEFIN only <span>317<span class="sr-only"> plots</span></span></span> <span class="xd-prec"><svg class="xd-nefin" width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="currentColor"/></svg>True coordinates</span><span class="xd-bar" aria-hidden="true"><i class="xd-nefin" style="width:4.14%"></i></span></th><td><span class="xd-cell" aria-hidden="true">317 × 15</span> <span class="sr-only">Sentinel-2 model: 317 plots, 15 predictors</span></td><td><span class="xd-cell" aria-hidden="true">317 × 17</span> <span class="sr-only">MODIS model: 317 plots, 17 predictors</span></td></tr>
+                      <tr><th scope="row"><span class="xd-set">Pooled FIA and NEFIN <span>7,662<span class="sr-only"> plots</span></span></span> <span class="xd-prec"><svg class="xd-fia" width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.5" fill="currentColor"/><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.6 1.4"/></svg><svg class="xd-nefin" width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="currentColor"/></svg>Mixed coordinate precision</span><span class="xd-bar" aria-hidden="true"><i class="xd-fia" style="width:calc(95.86% - 2px)"></i><i class="xd-nefin" style="width:4.14%"></i></span></th><td><span class="xd-cell" aria-hidden="true">7,662 × 15</span> <span class="sr-only">Sentinel-2 model: 7,662 plots, 15 predictors</span></td><td><span class="xd-cell" aria-hidden="true">7,662 × 17</span> <span class="sr-only">MODIS model: 7,662 plots, 17 predictors</span></td></tr>
+                </tbody>
+              </table>
+              <p class="xd-key">Each cell is one model: training plots&nbsp;× predictors. Bars show each set’s share of the 7,662 pooled plots.</p>
+            </div>
+            <div class="xd-tests">
+              <div>
+                <p class="xd-head">Ten-fold spatial cross-validation <span>Geographically clustered folds, each held out once</span></p>
+                <div class="xd-folds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div>
+                <p class="xd-head">Held-out test set <span>The same 140 NEFIN plots for all six models</span></p>
+                <div class="xd-dots" aria-hidden="true"><span><i></i>Q1</span> <span><i></i>Q2</span> <span><i></i>Q3</span> <span><i></i>Q4</span></div>
+                <p class="xd-key">35 plots in each biomass quartile, lowest to highest</p>
+              </div>
+              <div class="xd-eval">
+                <p class="xd-head">Evaluation</p>
+                <dl class="xd-metrics"><div><dt>RMSE</dt><dd>Root mean squared error</dd></div><div><dt>MAE</dt><dd>Mean absolute error</dd></div><div><dt>R²</dt><dd>Coefficient of determination</dd></div><div><dt>Bias</dt><dd>Mean prediction bias</dd></div></dl>
+              </div>
+            </div>
+          </div>
+          <figcaption>Three training sets, each paired with two image resolutions, make six model configurations, all scored on the same held-out plots.</figcaption>
         </figure>
       </article>
 
@@ -203,8 +229,36 @@
       </article>
     </section>
 
+    <section class="shell research" id="research" aria-labelledby="research-title">
+      <figure class="survey-wide"><a class="photo-link" href="assets/photography/forested-ridges-under-clouds-1152.webp"><img class="photo" src="assets/photography/forested-ridges-under-clouds-864.webp" srcset="assets/photography/forested-ridges-under-clouds-576.webp 576w, assets/photography/forested-ridges-under-clouds-864.webp 864w, assets/photography/forested-ridges-under-clouds-1152.webp 1152w" sizes="(max-width: 760px) min(68vw, 400px), min(37vw, 500px)" width="1152" height="1536" loading="lazy" alt="Forested green ridges roll toward a higher peak under a blue sky with scattered white clouds, with leafy treetops and a few evergreens in the foreground."></a></figure>
+      <div class="section-head">
+        <h2 id="research-title">Reports and talks</h2>
+        <a class="link" href="research.html">All research</a>
+      </div>
+      <figure class="survey-inset"><a class="photo-link" href="assets/photography/autumn-forest-below-cliff-864.webp"><img class="photo" src="assets/photography/autumn-forest-below-cliff-576.webp" srcset="assets/photography/autumn-forest-below-cliff-432.webp 432w, assets/photography/autumn-forest-below-cliff-576.webp 576w, assets/photography/autumn-forest-below-cliff-864.webp 864w" sizes="(max-width: 760px) 40vw, min(21.2vw, 288px)" width="864" height="1152" loading="lazy" alt="A sheer grey cliff, half in shadow, rises on the right; to its left and far below, a steep slope of orange, yellow, red and green trees, with a rocky, forested mountainside beyond and a blue sky above."></a></figure>
+      <ol class="refs">
+        <li><span class="ref-year">2026</span><div><a href="https://www.uvm.edu/femc/file/info/12313">Regional Forest Health Monitoring Program: 2025 Report<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Annual report.</i> Monitoring results from the 2025 field season, published with a methods guide and state figures.</p></div></li>
+        <li><span class="ref-year">2025</span><div><a href="https://doi.org/10.18125/p3a307">Nash Stream Forest Carbon Report, 1997–2024<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Technical report.</i> Forest carbon stocks, sequestration, removals, and long-term management analysis.</p></div></li>
+        <li><span class="ref-year">2025</span><div><a href="research.html">The Northeastern Forest Inventory Network: How We Can Leverage Existing Forest Inventory Data across Scales</a><p><i>Conference talk.</i> Society of American Foresters National Convention, Hartford, Connecticut.</p></div></li>
+        <li><span class="ref-year">2024</span><div><a href="https://www.uvm.edu/femc/file/info/12148">Recreation Impacts on Dimensions of Northeast Regional Forest Health<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Technical report.</i> Regional spatial analysis of recreational activity and forest health indicators.</p></div></li>
+        <li><span class="ref-year">2024</span><div><a href="https://masswoods.org/sites/default/files/2025-08/beyond-the-illusion-of-preservation-web-ua.pdf">Beyond the “Illusion of Preservation”<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Research contributor.</i> Mathematical validation for Littlefield and coauthors’ regional report on protecting forests, reducing consumption, and expanding ecological forestry in New England.</p></div></li>
+        <li><span class="ref-year">2023</span><div><a href="https://masswoods.org/stewarding-your-forest/forest-health/restoring-old-growth-characteristics">Restoring Old-Growth Characteristics to New England’s and New York’s Forests<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Data contributor.</i> Summaries of USDA Forest Service Forest Inventory and Analysis data on current forest conditions, for Catanzaro and D’Amato’s outreach guide.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="shell basics" aria-labelledby="basics-title">
+      <h2 id="basics-title">Education and tools</h2>
+      <div class="basics-body">
+        <div class="degree"><h3>M.S. Complex Systems and Data Science</h3><p>University of Vermont, 2026</p></div>
+        <div class="degree"><h3>B.S. Forestry and Survey Engineering Technology</h3><p>University of Maine, 2020, dual major</p></div>
+        <div><h3>Modeling and analysis</h3><p>Python, R, statistical inference, random forests, neural networks, time-series analysis</p></div>
+        <div><h3>Engineering and infrastructure</h3><p>SQL and MySQL, ETL, REST APIs, PHP, JavaScript, cloud computing, HPC</p></div>
+        <div><h3>Spatial and visualization</h3><p>GDAL, Earth Engine, ArcGIS Online, CARTO, GeoPandas, R Shiny, geospatial web services</p></div>
+      </div>
+    </section>
+
     <figure class="photo-band">
-      <img class="photo" src="assets/photography/winter-mountain-panorama-1536.webp" srcset="assets/photography/winter-mountain-panorama-768.webp 768w, assets/photography/winter-mountain-panorama-1152.webp 1152w, assets/photography/winter-mountain-panorama-1536.webp 1536w" sizes="100vw" width="1536" height="401" loading="lazy" alt="Winter panorama: a snowy mountain with ice streaking its cliffs rises above a dark evergreen forest and a wide, flat snowfield, with the sun glowing just behind its ridge.">
+      <a class="photo-link" href="assets/photography/winter-mountain-panorama-1536.webp"><img class="photo" src="assets/photography/winter-mountain-panorama-1536.webp" srcset="assets/photography/winter-mountain-panorama-768.webp 768w, assets/photography/winter-mountain-panorama-1152.webp 1152w, assets/photography/winter-mountain-panorama-1536.webp 1536w" sizes="100vw" width="1536" height="401" loading="lazy" alt="Winter panorama: a snowy mountain with ice streaking its cliffs rises above a dark evergreen forest and a wide, flat snowfield, with the sun glowing just behind its ridge."></a>
     </figure>
 
     <section class="shell own" id="personal" aria-labelledby="personal-title">
@@ -246,89 +300,79 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about-grid">
         <figure class="about-photo">
-          <img class="photo" src="assets/photography/soren-portrait-1022.webp" srcset="assets/photography/soren-portrait-512.webp 512w, assets/photography/soren-portrait-768.webp 768w, assets/photography/soren-portrait-1022.webp 1022w" sizes="(max-width: 760px) min(84vw, 440px), (min-width: 1457px) 392px, min(34vw, 500px)" width="1022" height="1536" loading="lazy" alt="Soren Donisvitch in a navy suit and open-collared white shirt, leaning on a wooden railing in front of sunlit trees">
+          <img class="photo" src="assets/photography/soren-portrait-1022.webp" srcset="assets/photography/soren-portrait-512.webp 512w, assets/photography/soren-portrait-768.webp 768w, assets/photography/soren-portrait-1022.webp 1022w" sizes="(max-width: 760px) min(84vw, 440px), (min-width: 1457px) 392px, min(33.33vw, 500px)" width="1022" height="1536" loading="lazy" alt="Soren Donisvitch in a navy suit and open-collared white shirt, leaning on a wooden railing in front of sunlit trees">
         </figure>
         <div class="about-text">
           <h2 id="about-title">From Maine to Vermont</h2>
-          <p>At the University of Maine, I collected field data and modeled which trees were likely to die after wind damage. At UVM’s Forest Ecosystem Monitoring Cooperative, I build the databases, models and web tools that help people investigate changes like those across seven states.</p>
-          <p>In Maine I also led wilderness trips and managed the campus climbing wall. Outdoor exploration and travel still shape my work, and I photograph the places they take me.</p>
+          <p>My academic background began at the University of Maine, where I double-majored in Forestry and Survey Engineering Technology. Alongside my studies, I worked in the university’s forests, cutting timber, conducting forest inventories, and collecting field measurements. I also conducted research modeling tree mortality following wind disturbance. These experiences gave me a practical understanding of natural systems, spatial measurement, and the challenges of collecting and interpreting real-world data.</p>
+          <p>Over time, I became increasingly interested in the quantitative and computational methods behind the work itself. What began as an interest in understanding forests developed into a broader curiosity about how statistics, mathematics, and computation can help us understand the world.</p>
+          <p>That shift led me to the University of Vermont, where I completed my master’s in Complex Systems and Data Science. My interests have since expanded across statistical modeling, machine learning, data engineering, software development, and artificial intelligence. I’m particularly interested in understanding complex systems, identifying meaningful patterns in data, and developing computational tools that can be applied across disciplines.</p>
+          <p>Today, at UVM’s Forest Ecosystem Monitoring Cooperative, I develop analytical models, data infrastructure, automated pipelines, and interactive web applications. While much of my current work supports environmental research, my broader interests lie in data science, computational problem-solving, and building systems that help people investigate complex questions.</p>
+          <p>Outside of work, outdoor exploration has always been an important part of my life. While at UMaine, I led wilderness trips and managed the university’s climbing wall. In Vermont, I often volunteer with CRAG-VT on cleanup days and trail work each year, and I help the Catamount Trail Association with glade cutting on the Old Callahan, on Camel’s Hump. Skiing, climbing, hiking, and travel continue to shape how I spend my time, and photography has become a way to document the places and experiences along the way.</p>
+          <p>Across my professional and personal interests, I enjoy exploring unfamiliar problems, learning new methods, and finding different ways to understand and represent the world around me.</p>
           <p class="study-links"><a class="link" href="resume.html">Full résumé</a></p>
         </div>
       </div>
-      <!-- Each January: add the new year to .core-years and raise --years by one. -->
+      <!-- Each January: add the new year to .core-years, add a ring to .core-ring (M12 0V1 for 2027), widen the viewBox and both rects by one, raise --years by one and update the title and description. -->
       <div class="shell core" id="experience" style="--years:12">
         <h3 class="sr-only">Experience</h3>
-        <div class="core-sample" aria-hidden="true">
-          <ol class="core-marks"><li style="--at:6">B.S.</li><li style="--at:12">M.S.</li></ol>
-          <div class="core-wood"></div>
-          <ol class="core-years"><li>2015</li><li>2016</li><li>2017</li><li>2018</li><li>2019</li><li>2020</li><li>2021</li><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li></ol>
+        <div class="core-sample">
+          <ol class="core-marks" aria-hidden="true"><li style="--at:6">B.S.</li><li style="--at:12">M.S.</li></ol>
+          <div class="core-wood">
+            <svg class="core-svg" viewBox="0 0 12 1" preserveAspectRatio="none" role="img" aria-labelledby="core-title" aria-describedby="core-desc"><title id="core-title">Tree core, 2015 to 2026</title><desc id="core-desc">A schematic increment core with one ring for each year, from the pith in 2015 on the left to the bark in 2026 on the right. B.S. is marked at 2020 and M.S. at 2026. The roles are listed below.</desc><defs><linearGradient id="core-grain" gradientUnits="userSpaceOnUse" x2="1" spreadMethod="repeat"><stop offset="0" stop-color="#f0e3c8"/><stop offset=".7" stop-color="#e0c79e"/><stop offset=".92" stop-color="#a98457"/><stop offset="1" stop-color="#8a6740"/></linearGradient><linearGradient id="core-round" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3c1e" stop-opacity=".28"/></linearGradient></defs><rect width="12" height="1" fill="url(#core-grain)"/><path class="core-ring" d="M1 0V1M2 0V1M3 0V1M4 0V1M5 0V1M6 0V1M7 0V1M8 0V1M9 0V1M10 0V1M11 0V1"/><rect width="12" height="1" fill="url(#core-round)"/></svg>
+            <span class="core-cover"></span><span class="core-front"></span>
+          </div>
+          <ol class="core-years" aria-hidden="true"><li>2015</li><li>2016</li><li>2017</li><li>2018</li><li>2019</li><li>2020</li><li>2021</li><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li></ol>
+          <span class="core-reader"></span>
         </div>
+        <p class="caption core-caption">One ring per year, each drawn the same width. The widths are not tree-growth measurements.</p>
         <ol class="roles">
           <li style="--from:1;--to:6"><p><b>2015–2019</b> Rock wall manager and lead wilderness trip leader, Campus Recreation, University of Maine</p><p class="role-detail">Managed staff, training, logistics and outdoor program safety.</p></li>
           <li style="--from:4;--to:7"><p><b>2018–2020</b> Research assistant, Cooperative Forest Research Unit, University of Maine</p><p class="role-detail">Forest research, statistical modeling, database management and field measurements.</p></li>
           <li style="--from:6;--to:9"><p><b>2020–2022</b> Data analyst and graduate researcher, FEMC, University of Vermont</p><p class="role-detail">Built data ingestion tools, interactive dashboards and ecological analyses across large spatial and temporal datasets.</p></li>
-          <li style="--from:6;--to:-1"><p><b>2020–present</b> Carbon modeling and analysis, independent contractor</p><p class="role-detail">Carbon estimates and verification for managed forest properties, built from field inventory data, FVS growth simulations, Python and GIS.</p></li>
-          <li style="--from:8;--to:-1"><p><b>2022–present</b> Data scientist and engineer, FEMC, University of Vermont</p><p class="role-detail">I lead regional monitoring projects and supervise technical staff. I built FEMC’s <a class="link" href="projects.html#agol">ArcGIS Online data-sharing platform</a> and moved much of the Forest Health Atlas to CARTO.</p></li>
+          <li class="ongoing" style="--from:6;--to:-1"><p><b>2020–present</b> Carbon modeling and analysis, independent contractor</p><p class="role-detail">Carbon estimates and verification for managed forest properties, built from field inventory data, FVS growth simulations, Python and GIS.</p></li>
+          <li class="ongoing" style="--from:8;--to:-1"><p><b>2022–present</b> Data scientist and engineer, FEMC, University of Vermont</p><p class="role-detail">I lead regional monitoring projects and supervise technical staff. I built FEMC’s <a class="link" href="projects.html#agol">ArcGIS Online data-sharing platform</a> and moved much of the Forest Health Atlas to CARTO.</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="shell desk" aria-labelledby="desk-title">
-      <h2 id="desk-title">Beyond the desk</h2>
+    <section class="desk" aria-labelledby="desk-title">
+      <figure class="desk-window" style="--transom:22.9%"><a class="photo-link" href="assets/photography/snowy-slope-through-window-1152.webp"><img class="photo" src="assets/photography/snowy-slope-through-window-864.webp" srcset="assets/photography/snowy-slope-through-window-576.webp 576w, assets/photography/snowy-slope-through-window-864.webp 864w, assets/photography/snowy-slope-through-window-1152.webp 1152w" sizes="(max-width: 760px) 53vw, (max-width: 1100px) 29vw, min(21.2vw, 288px)" width="1152" height="1536" loading="lazy" alt="Through a window with a dark brown frame: small evergreens on a snowy slope, a dense evergreen forest on the hillside beyond, and an orange glow along the horizon beneath a pale sky, with snowy peaks and low cloud in the distance."></a></figure>
+      <div class="desk-head">
+        <h2 id="desk-title">Beyond the desk</h2>
+        <a class="link" href="https://www.instagram.com/soren_west/">Instagram<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+      </div>
       <figure class="desk-lead">
-        <img class="photo" src="assets/photography/skier-on-snowy-ridge-1536.webp" srcset="assets/photography/skier-on-snowy-ridge-768.webp 768w, assets/photography/skier-on-snowy-ridge-1152.webp 1152w, assets/photography/skier-on-snowy-ridge-1536.webp 1536w" sizes="(max-width: 760px) 100vw, min(60vw, 820px)" width="1536" height="1152" loading="lazy" alt="A smiling skier in a blue jacket and orange boots stands on a snowy, grass-tufted ridge, with dark, snow-streaked mountains and a cloudy sky behind.">
+        <a class="photo-link" href="assets/photography/skier-on-snowy-ridge-1536.webp"><img class="photo" src="assets/photography/skier-on-snowy-ridge-1536.webp" srcset="assets/photography/skier-on-snowy-ridge-768.webp 768w, assets/photography/skier-on-snowy-ridge-1152.webp 1152w, assets/photography/skier-on-snowy-ridge-1536.webp 1536w" sizes="(max-width: 760px) 100vw, min(60vw, 820px)" width="1536" height="1152" loading="lazy" alt="A smiling skier in a blue jacket and orange boots stands on a snowy, grass-tufted ridge, with dark, snow-streaked mountains and a cloudy sky behind."></a>
       </figure>
       <figure class="desk-tall">
-        <img class="photo" src="assets/photography/ice-climb-from-below-1152.webp" srcset="assets/photography/ice-climb-from-below-576.webp 576w, assets/photography/ice-climb-from-below-864.webp 864w, assets/photography/ice-climb-from-below-1152.webp 1152w" sizes="(max-width: 760px) 65.67vw, min(28vw, 400px)" width="1152" height="1536" loading="lazy" alt="Looking up from beneath a rock overhang: a red rope runs up a steep frozen waterfall to a climber in a blue jacket.">
+        <a class="photo-link" href="assets/photography/ice-climb-from-below-1152.webp"><img class="photo" src="assets/photography/ice-climb-from-below-1152.webp" srcset="assets/photography/ice-climb-from-below-576.webp 576w, assets/photography/ice-climb-from-below-864.webp 864w, assets/photography/ice-climb-from-below-1152.webp 1152w" sizes="(max-width: 760px) 65.67vw, (min-width: 1457px) 392px, min(33.4vw, 500px)" width="1152" height="1536" loading="lazy" alt="Looking up from beneath a rock overhang: a red rope runs up a steep frozen waterfall to a climber in a blue jacket."></a>
       </figure>
-    </section>
-
-    <section class="shell research" id="research" aria-labelledby="research-title">
-      <div class="section-head">
-        <h2 id="research-title">Reports and talks</h2>
-        <a class="link" href="research.html">All research</a>
-      </div>
-      <ol class="refs">
-        <li><span class="ref-year">2026</span><div><a href="https://www.uvm.edu/femc/file/info/12313">Regional Forest Health Monitoring Program: 2025 Report<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Annual report.</i> Monitoring results from the 2025 field season, published with a methods guide and state figures.</p></div></li>
-        <li><span class="ref-year">2025</span><div><a href="https://doi.org/10.18125/p3a307">Nash Stream Forest Carbon Report, 1997–2024<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Technical report.</i> Forest carbon stocks, sequestration, removals, and long-term management analysis.</p></div></li>
-        <li><span class="ref-year">2025</span><div><a href="research.html">The Northeastern Forest Inventory Network: How We Can Leverage Existing Forest Inventory Data across Scales</a><p><i>Conference talk.</i> Society of American Foresters National Convention, Hartford, Connecticut.</p></div></li>
-        <li><span class="ref-year">2024</span><div><a href="https://www.uvm.edu/femc/file/info/12148">Recreation Impacts on Dimensions of Northeast Regional Forest Health<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p><i>Technical report.</i> Regional spatial analysis of recreational activity and forest health indicators.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="shell basics" aria-labelledby="basics-title">
-      <h2 id="basics-title">Education and tools</h2>
-      <div class="basics-body">
-        <div class="degree"><h3>M.S. Complex Systems and Data Science</h3><p>University of Vermont, 2026</p></div>
-        <div class="degree"><h3>B.S. Forestry and Survey Engineering Technology</h3><p>University of Maine, 2020, dual major</p></div>
-        <div><h3>Modeling and analysis</h3><p>Python, R, statistical inference, random forests, neural networks, time-series analysis</p></div>
-        <div><h3>Engineering and infrastructure</h3><p>SQL and MySQL, ETL, REST APIs, PHP, JavaScript, cloud computing, HPC</p></div>
-        <div><h3>Spatial and visualization</h3><p>GDAL, Earth Engine, ArcGIS Online, CARTO, GeoPandas, R Shiny, geospatial web services</p></div>
-      </div>
     </section>
 
     <figure class="closing">
-      <img class="photo" src="assets/photography/dog-at-sunset-1536.webp" srcset="assets/photography/dog-at-sunset-768.webp 768w, assets/photography/dog-at-sunset-1152.webp 1152w, assets/photography/dog-at-sunset-1536.webp 1536w" sizes="(max-width: 860px) 91.2vw, min(68vw, 922px)" width="1536" height="1152" loading="lazy" alt="A dog in a blue harness sits in tall golden grass, backlit by the low sun on the horizon.">
+      <div class="closing-frame" style="--horizon:50.9%"><a class="photo-link" href="assets/photography/dog-at-sunset-1536.webp"><img class="photo" src="assets/photography/dog-at-sunset-1536.webp" srcset="assets/photography/dog-at-sunset-768.webp 768w, assets/photography/dog-at-sunset-1152.webp 1152w, assets/photography/dog-at-sunset-1536.webp 1536w" sizes="(max-width: 860px) 78vw, min(68vw, 922px)" width="1536" height="1152" loading="lazy" alt="A dog in a blue harness sits in tall golden grass, backlit by the low sun on the horizon."></a></div>
     </figure>
   </main>
 
   <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <h2>Drawing the unseen</h2>
+        <p>On a map, I can show where a canopy changed. In my artwork, I imagine what it would look like to see water and carbon moving through the trees.</p>
+        <p class="study-links"><a href="art.html#series-3">See the series</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/Soarinwest">GitHub<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+        <a href="https://www.uvm.edu/femc/person/soren-donisvitch">FEMC profile<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+        <a href="https://www.instagram.com/soren_west/">Instagram<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+        <a href="resume.html">Résumé</a>
+        <a href="projects.html">All projects</a>
+      </nav>
+    </div>
     <a class="panels" href="art.html#series-3" aria-label="Ethereal Ecosystems artwork series"><img alt="" loading="lazy" src="assets/art/thumb/art3-0.jpg"><img alt="" loading="lazy" src="assets/art/thumb/art3-2.jpg"><img alt="" loading="lazy" src="assets/art/thumb/art3-3.jpg"><img alt="" loading="lazy" src="assets/art/thumb/art3-5.jpg"><img alt="" loading="lazy" src="assets/art/thumb/art3-4.jpg"></a>
     <div class="shell">
       <p class="panels-caption">Ethereal Ecosystems, 2024</p>
-      <div class="footer-inner">
-        <div>
-          <h2>Drawing the unseen</h2>
-          <p>On a map, I can show where a canopy changed. In my artwork, I imagine what it would look like to see water and carbon moving through the trees.</p>
-          <p class="study-links"><a href="art.html#series-3">See the series</a></p>
-        </div>
-        <nav class="footer-links" aria-label="Elsewhere">
-          <a href="https://github.com/Soarinwest">GitHub<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-          <a href="https://www.uvm.edu/femc/person/soren-donisvitch">FEMC profile<svg class="outward" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-          <a href="resume.html">Résumé</a>
-          <a href="projects.html">All projects</a>
-        </nav>
-      </div>
       <div class="footer-bottom"><span>© Soren Donisvitch</span><span>Burlington, Vermont</span></div>
     </div>
   </footer>

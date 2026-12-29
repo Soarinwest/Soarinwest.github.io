@@ -10,7 +10,115 @@ const examples = {"2024": {"": ["NY", 2186.57, 19.9, -74.67347, 41.40665], "VT":
   const link = document.querySelector('#fha-link');
   const base = link.href.split('?')[0];
   const fmt = value => Math.round(value).toLocaleString('en-US');
-  let year = '2026';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => calm.matches ? 0 : Math.max(0, parseFloat(token(name)) || 0);
+  const svg = map.querySelector('svg');
+  const states = [...svg.querySelectorAll('[data-state]')];
+  const labels = svg.querySelector('.fha-labels');
+  const pin = svg.querySelector('#fha-pin');
+  const legend = [...panel.querySelectorAll('.fha-key span')];
+  const level = acres => [10000,50000,100000,250000].filter(v => acres >= v).length;
+  const total = (y, s) => fhaData[y][s].reduce((a, [ac]) => a + ac, 0);
+  let year = '2026', drawn = false;
+
+  // Overlays above every state, so no neighbouring border cuts a line. None takes pointer events (.fha-map g, paths below).
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, cls) => { const el = document.createElementNS(NS, tag); if (cls) el.setAttribute('class', cls); el.setAttribute('aria-hidden', 'true'); labels.before(el); return el; };
+  const clip = add('clipPath'); clip.id = 'fha-was-clip'; clip.innerHTML = '<rect height="430"/>';
+  const clipRect = clip.firstChild;
+  const was = add('g', 'fha-was'); was.setAttribute('clip-path', 'url(#fha-was-clip)');
+  const [matchHalo, match, outlineHalo, outline] = ['fha-match halo', 'fha-match', 'fha-outline halo', 'fha-outline'].map(c => { const p = add('path', c); p.style.pointerEvents = 'none'; return p; });
+  const cursor = add('g', 'fha-cursor');
+  cursor.innerHTML = '<line class="halo" y2="430"/><line y2="430"/><text x="-6" y="14" text-anchor="end"></text><text x="6" y="14"></text>';
+  const [earlier, later] = cursor.querySelectorAll('text');
+  labels.after(pin);
+  const tip = document.createElement('p');
+  tip.className = 'fha-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  svg.after(tip);
+  // The tip can be pointed at without closing, and a click on it selects the state it describes (WCAG 1.4.13).
+  tip.addEventListener('pointerleave', e => { if (e.relatedTarget !== hovered) { hovered = null; emphasise(); } });
+  tip.addEventListener('click', () => (focused || hovered)?.onclick());
+  tip.addEventListener('mousedown', e => e.preventDefault()); // pressing it leaves keyboard focus on the state it names
+  const outlineOf = d => { matchHalo.setAttribute('d', d); match.setAttribute('d', d); };
+
+  // Year change: the earlier year always stays left of the line and the later year right of it, so the line sweeps
+  // toward the earlier side. It runs only when a state changes class; nothing is interpolated.
+  let sweep = 0, pinWait = null;
+  function swipe(from, to) {
+    cancelAnimationFrame(sweep);
+    const duration = ms('--motion-visual');
+    if (!duration) return was.replaceChildren();
+    const toLater = to > from, W = 556, start = performance.now();
+    earlier.textContent = toLater ? from : to;
+    later.textContent = toLater ? to : from;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; // --ease-in-out
+    cursor.classList.add('on');
+    // A year label fades out before the map's edge would cut it; it never crosses to the wrong side of the line.
+    const wE = earlier.getComputedTextLength(), wL = later.getComputedTextLength();
+    const room = space => Math.min(1, Math.max(0, space / 12));
+    // The new year's example dot appears once the line has crossed the whole map.
+    const fast = ms('--motion-fast');
+    pinWait = pin.animate([{ opacity: 0 }, { opacity: 0, offset: duration / (duration + fast), easing: token('--ease-out') }, { opacity: 1 }], duration + fast);
+    const frame = now => {
+      const t = Math.min(1, (now - start) / duration), x = (toLater ? 1 - ease(t) : ease(t)) * W;
+      clipRect.setAttribute('x', toLater ? 0 : x);
+      clipRect.setAttribute('width', toLater ? x : W - x);
+      cursor.setAttribute('transform', `translate(${x} 0)`);
+      earlier.style.opacity = room(x - 6 - wE);
+      later.style.opacity = room(W - x - 6 - wL);
+      if (t < 1) sweep = requestAnimationFrame(frame);
+      else { was.replaceChildren(); cursor.classList.remove('on'); }
+    };
+    frame(start);
+  }
+
+  // The selected state's outline is traced once, in screen pixels, because the stroke does not scale.
+  function trace() {
+    const path = states.find(p => p.dataset.state === area.value);
+    const d = path ? path.getAttribute('d') : '';
+    outline.setAttribute('d', d); outlineHalo.setAttribute('d', d);
+    const duration = ms('--motion-visual');
+    if (!path || !duration) return;
+    const len = outline.getTotalLength() * svg.getScreenCTM().a;
+    for (const p of [outlineHalo, outline]) p.animate({ strokeDasharray: [`${len} ${len}`, `${len} ${len}`], strokeDashoffset: [len, 0] }, { duration, easing: token('--ease-out') });
+  }
+
+  // Hover and keyboard focus are kept apart, so moving the mouse away never clears the focused state's outline.
+  let hovered = null, focused = null, away = null; // away: the state whose tip Escape put away, until the tip would name another
+  function emphasise() {
+    const path = focused || hovered;
+    if (path !== away) away = null;
+    outlineOf(path ? path.getAttribute('d') : '');
+    match.classList.toggle('kbd', !!focused);
+    legend.forEach(s => s.classList.remove('on'));
+    tip.classList.toggle('on', !!path && !away);
+    if (!path) return;
+    const s = path.dataset.state, acres = total(year, s);
+    legend[level(acres)].classList.add('on');
+    tip.textContent = `${area.querySelector(`option[value="${s}"]`).text}, ${year}: ${fmt(acres)} acres in disturbance patches`;
+    const label = [...labels.querySelectorAll('text')].find(t => t.textContent === s);
+    const at = new DOMPoint(+label.getAttribute('x'), +label.getAttribute('y') - 20).matrixTransform(svg.getScreenCTM());
+    const box = tip.parentElement.getBoundingClientRect(), half = tip.offsetWidth / 2;
+    tip.style.left = Math.min(Math.max(at.x - box.left, half), box.width - half) + 'px';
+    tip.style.top = (at.y - box.top) + 'px';
+  }
+  // Pointing at a legend class outlines every state in it.
+  legend.forEach((span, i) => {
+    span.addEventListener('pointerenter', () => { legend.forEach(s => s.classList.toggle('on', s === span)); match.classList.remove('kbd'); outlineOf(states.filter(p => level(total(year, p.dataset.state)) === i).map(p => p.getAttribute('d')).join(' ')); });
+    span.addEventListener('pointerleave', emphasise);
+  });
+
+  const note = document.createElement('p');
+  note.className = 'fha-live-note';
+  note.innerHTML = '<span></span> If it does not appear, <a class="link" target="_blank" rel="noopener">open it in a new tab</a>.';
+  // Screen readers announce a status region only if it was already on the page when its text changes.
+  const status = document.createElement('span');
+  status.className = 'sr-only';
+  status.setAttribute('role', 'status');
+  toggle.after(status);
+
   function draw(patch = false) {
     const state = area.value;
     panel.querySelector("#area-name").textContent = area.selectedOptions[0].text;
@@ -18,43 +126,73 @@ const examples = {"2024": {"": ["NY", 2186.57, 19.9, -74.67347, 41.40665], "VT":
     const totals = [0,0,0];
     let count = 0;
     panel.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', b.dataset.year === year));
-    map.querySelectorAll('[data-state]').forEach(path => {
+    states.forEach(path => {
       const key = path.dataset.state;
       const acres = rows[key].reduce((acc,[ac,n],i) => {
         if (!state || state === key) { totals[i] += ac; count += n; }
         return acc + ac;
       },0);
-      path.setAttribute('class','level' + [10000,50000,100000,250000].filter(v => acres >= v).length);
+      path.setAttribute('class','level' + level(acres));
       path.setAttribute('aria-pressed',key === state);
     });
     const sum = totals.reduce((a,b) => a+b);
     const bars = totals.map((v,i) => `<div class="fha-row"><span>${['Moderate','High','Very high'][i]}</span><b>${fmt(v)} ac</b><meter min="0" max="${sum}" value="${v}" aria-label="${['Moderate','High','Very high'][i]} tier share"></meter></div>`).join('');
-    panel.querySelector('#fha-result').innerHTML = `<p class="fha-scope">${area.selectedOptions[0].text}, ${year}</p><h3>${fmt(sum)} acres</h3><p>in ${fmt(count)} disturbance patches</p>${bars}`;
+    const result = panel.querySelector('#fha-result');
+    result.innerHTML = `<p class="fha-scope">${area.selectedOptions[0].text}, ${year}</p><h3>${fmt(sum)} acres</h3><p>in ${fmt(count)} disturbance patches</p>${bars}`;
     const [x,y] = fhaCenters[state] || [-73.355,44.295];
     const zoom = {NY:5.8,ME:6,VT:7,NH:7,MA:7,CT:7.5,RI:8};
     link.href = base + '?year=' + year + (state ? '&area='+state : '') + '#map=' + (zoom[state] || 5.94) + '/' + y + '/' + x;
     const [code,acres,deficit,lon,lat] = examples[year][state];
-    const pin = map.querySelector('#fha-pin');
     pin.setAttribute('cx',(lon+80.45)*40);
     pin.setAttribute('cy',(47.9-lat)*55);
     map.querySelector('#fha-example b').textContent = 'Example patch in ' + area.querySelector(`option[value="${code}"]`).text + ': ' + fmt(acres) + ' acres';
     map.querySelector('#fha-example p').textContent = 'Average greenness was '+deficit.toFixed(1)+'% below normal.';
     if (patch) link.hash = 'map=11/'+lat+'/'+lon;
+    // New figures replace the old by a short fade, never a count-up; the example dot fades in where it lands.
+    if (drawn && !map.hidden) {
+      result.animate({ opacity: [.3, 1] }, { duration: ms('--motion-standard'), easing: token('--ease-out') });
+      if (!cursor.classList.contains('on')) { pinWait?.cancel(); pin.animate({ opacity: [0, 1] }, { duration: ms('--motion-fast'), easing: token('--ease-out') }); } // mid-sweep, the sweep shows it
+    }
     if (!live.hidden) {
       const frame = document.createElement('iframe');
       frame.title = 'FEMC Forest Health Atlas remote sensing map';
       frame.src = link.href;
       frame.allowFullscreen = true;
-      live.replaceChildren(frame);
+      const loading = note.firstChild;
+      note.lastElementChild.href = link.href;
+      live.replaceChildren(note, frame);
+      loading.textContent = status.textContent = 'Loading the live Atlas from uvm.edu…';
+      frame.addEventListener('load', () => { loading.textContent = status.textContent = ''; }, { once: true });
     }
+    drawn = true;
+    emphasise();
   }
-  area.onchange = () => draw();
+  area.onchange = () => { draw(); trace(); };
   panel.querySelectorAll('[data-year]').forEach(b => b.onclick = () => {
-    if (year !== b.dataset.year) { year = b.dataset.year; draw(); }
+    if (year === b.dataset.year) return;
+    const from = year, to = b.dataset.year;
+    const changed = !map.hidden && states.some(p => p.getAttribute('class') !== 'level' + level(total(to, p.dataset.state)));
+    cancelAnimationFrame(sweep);
+    pinWait?.cancel();
+    cursor.classList.remove('on');
+    // The previous year's map, kept on one side of the line while it sweeps.
+    was.replaceChildren(...(changed ? states.map(p => { const c = document.createElementNS(NS, 'path'); c.setAttribute('d', p.getAttribute('d')); c.setAttribute('class', p.getAttribute('class')); return c; }) : []));
+    year = to;
+    draw();
+    if (changed) swipe(from, to);
   });
-  map.querySelectorAll('[data-state]').forEach(path => {
-    path.onclick = () => { area.value = area.value === path.dataset.state ? '' : path.dataset.state; draw(); };
-    path.onkeydown = e => { if (['Enter',' '].includes(e.key)) { e.preventDefault(); path.onclick(); } };
+  states.forEach(path => {
+    path.onclick = () => { area.value = area.value === path.dataset.state ? '' : path.dataset.state; draw(); trace(); };
+    path.onkeydown = e => {
+      if (focused !== path && path.matches(':focus-visible')) { focused = path; emphasise(); } // a key after a click or tap
+      if (['Enter',' '].includes(e.key)) { e.preventDefault(); path.onclick(); }
+    };
+    // A tap already updates the figures beside the map, so only a mouse or keyboard focus gets the tooltip. It waits for
+    // a real move: the pointerenter a browser sends when the page scrolls under a resting mouse is not enough.
+    path.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && hovered !== path) { hovered = path; emphasise(); } });
+    path.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && e.relatedTarget !== tip) { hovered = null; emphasise(); } });
+    path.addEventListener('focus', () => { if (path.matches(':focus-visible')) { focused = path; emphasise(); } });
+    path.addEventListener('blur', () => { focused = null; emphasise(); });
   });
   map.querySelector('#fha-example button').onclick = () => {
     openView(true);
@@ -62,11 +200,14 @@ const examples = {"2024": {"": ["NY", 2186.57, 19.9, -74.67347, 41.40665], "VT":
     panel.scrollIntoView({block:'start'});
   };
   toggle.onclick = () => openView(false);
+  // Escape puts the tip away until it would name another state (WCAG 1.4.13); the outline and the keyboard focus stay.
+  addEventListener('keydown', e => { if (e.key === 'Escape' && tip.classList.contains('on')) { away = focused || hovered; emphasise(); } });
   function openView(patch) {
     live.hidden = !live.hidden;
     map.hidden = !live.hidden;
     toggle.textContent = live.hidden ? 'Load live Atlas' : 'Back to overview';
     live.replaceChildren();
+    status.textContent = '';
     draw(patch);
   };
   draw();
