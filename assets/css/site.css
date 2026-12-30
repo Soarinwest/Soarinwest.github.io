@@ -2,9 +2,9 @@
    The homepage uses this file first; the other pages move over in stage 2,
    after which styles.css and soren.css can be retired. */
 
-@font-face { font-family: Fraunces; src: url(fonts/fraunces-latin-full-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: Fraunces; src: url(fonts/fraunces-latin-full-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: Manrope; src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(../fonts/fraunces-latin-full-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(../fonts/fraunces-latin-full-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: Manrope; src: url(../fonts/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
   color-scheme: only light;
@@ -88,7 +88,7 @@ button { cursor: pointer; }
 .opening-art { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 67%; height: 100%; object-fit: cover; object-position: 50% 57%; }
 .opening::before, .opening::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .opening::before { background: linear-gradient(90deg, var(--canopy) 33%, rgb(10 29 32 / .94) 38%, rgb(10 29 32 / .66) 48%, transparent 69%), linear-gradient(0deg, var(--canopy), transparent 32%, transparent 84%, rgb(10 29 32 / .48)); }
-.opening::after { background: url(rings.svg) no-repeat -380px 12% / 610px; opacity: .1; -webkit-mask-image: linear-gradient(to right, #000, transparent 19%); mask-image: linear-gradient(to right, #000, transparent 19%); }
+.opening::after { background: url(../images/brand/rings.svg) no-repeat -380px 12% / 610px; opacity: .1; -webkit-mask-image: linear-gradient(to right, #000, transparent 19%); mask-image: linear-gradient(to right, #000, transparent 19%); }
 .opening-inside { position: relative; display: flex; align-items: center; min-height: clamp(580px, 46vw, 740px); padding-block: clamp(56px, 5vw, 88px) clamp(112px, 9vw, 140px); }
 .opening-copy { width: 54%; }
 .opening h1 { font-size: clamp(68px, 8.4vw, 124px); font-weight: 380; line-height: .92; }
@@ -289,7 +289,7 @@ button { cursor: pointer; }
 #about { scroll-margin-top: calc(var(--rise) + 24px); }
 #experience { scroll-margin-top: 32px; }
 /* Contour lines, as drawn over the woodland tint of a topographic map. */
-.about::before { content: ""; position: absolute; top: 0; right: 0; z-index: -1; width: min(64vw, 900px); aspect-ratio: 3 / 2; background: url(contours.svg) no-repeat 0 0 / 100%; pointer-events: none; }
+.about::before { content: ""; position: absolute; top: 0; right: 0; z-index: -1; width: min(64vw, 900px); aspect-ratio: 3 / 2; background: url(../images/brand/contours.svg) no-repeat 0 0 / 100%; pointer-events: none; }
 /* Breakout grid: the 12 middle columns line up with .shell; the outer tracks let the photo run to the viewport edge. */
 .about-grid, .desk { display: grid; grid-template-columns: minmax(calc(var(--gutter) - var(--gap)), 1fr) repeat(12, minmax(0, calc((1240px - 11 * var(--gap)) / 12))) minmax(calc(var(--gutter) - var(--gap)), 1fr); column-gap: var(--gap); align-items: center; }
 /* The portrait keeps its own 2:3 and runs off the left edge until it is 500 px wide. Past 1456 px it would leave the edge, so it lines up with the shell, like the timeline below. */
@@ -411,7 +411,7 @@ button { cursor: pointer; }
 .footer-inner { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 40px; padding-block: clamp(36px, 4vw, 56px) 36px; }
 /* The hero's ring mark returns, mirrored at the right edge and above the frieze, so the page ends where it began.
    Stronger than the hero's, because only its edge shows; together they read as the same quiet mark. */
-.footer-inner::before { content: ""; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2) 0 0; background: url(rings.svg) no-repeat right -380px center / 610px; opacity: .15; -webkit-mask: linear-gradient(to left, #000, transparent 19%), linear-gradient(transparent, #000 40%); -webkit-mask-composite: source-in; mask: linear-gradient(to left, #000, transparent 19%) intersect, linear-gradient(transparent, #000 40%); pointer-events: none; }
+.footer-inner::before { content: ""; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2) 0 0; background: url(../images/brand/rings.svg) no-repeat right -380px center / 610px; opacity: .15; -webkit-mask: linear-gradient(to left, #000, transparent 19%), linear-gradient(transparent, #000 40%); -webkit-mask-composite: source-in; mask: linear-gradient(to left, #000, transparent 19%) intersect, linear-gradient(transparent, #000 40%); pointer-events: none; }
 .footer-inner > div { max-width: 600px; }
 .footer-inner h2 { font-size: clamp(36px, 4.4vw, 58px); font-weight: 380; }
 .footer-inner p { margin-top: 12px; color: #c8d6cf; font-size: 15px; }

@@ -16,7 +16,11 @@ Open <http://localhost:8000>. Edit the HTML, CSS, and JS directly, then reload.
 
 ```text
 index.html  projects.html  research.html  art.html  resume.html  404.html
-assets/      styles.css, soren.css, *.js, rings.svg, fonts/, art/, projects/
+assets/
+  css/       site.css (homepage); styles.css and soren.css (other pages); thesis-design.css (thesis figure)
+  js/        forest.js and atlas.js (homepage), projects.js, archive.js (research), art.js, resume.js
+  fonts/     self-hosted WOFF2 files and their licenses
+  images/    art/, photography/, projects/, brand/ (ring mark, contour texture, touch icon, link-preview card)
 CNAME  robots.txt  sitemap.xml  .nojekyll
 ```
 
