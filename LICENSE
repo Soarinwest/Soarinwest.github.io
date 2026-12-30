@@ -3,17 +3,19 @@ This repository contains material under different terms.
 1. CODE: MIT License
 
    The website's code is licensed under the MIT License below. "Code" means
-   the HTML markup structure, the stylesheets (assets/*.css), and the scripts
-   (assets/*.js). The MIT License does not cover the text, images, or artwork
+   the HTML markup structure, the stylesheets (assets/css/), and the scripts
+   (assets/js/). The MIT License does not cover the text, images, or artwork
    that this code displays, even where they appear inside an HTML file.
 
 2. CONTENT: All rights reserved
 
    All other material is Copyright (c) Soren West Donisvitch. All rights
    reserved. This includes the writing, résumé, project and research
-   descriptions, the artwork in assets/art/, the images assets/social.jpg and
-   assets/projects/forest-mapping-architecture.webp, and the tree-ring mark
-   (assets/rings.svg, assets/apple-touch-icon.png). It may not be reproduced,
+   descriptions, the artwork in assets/images/art/, the images
+   assets/images/brand/social.jpg and
+   assets/images/projects/forest-mapping-architecture.webp, and the tree-ring
+   mark (assets/images/brand/rings.svg,
+   assets/images/brand/apple-touch-icon.png). It may not be reproduced,
    modified, or redistributed without written permission.
 
 3. THIRD-PARTY MATERIAL
@@ -21,10 +23,11 @@ This repository contains material under different terms.
    The following keep their own terms and are not licensed by this file:
    - Fonts in assets/fonts/ (Fraunces, Manrope): SIL Open Font License 1.1.
      See the license files alongside them.
-   - Screenshots assets/projects/vermont-indicators-dashboard.webp and
-     assets/projects/nefin-visualization.webp: these depict applications of
-     the Forest Ecosystem Monitoring Cooperative / University of Vermont.
-   - The Forest Health Atlas figures in assets/atlas.js and the state
+   - Screenshots assets/images/projects/vermont-indicators-dashboard.webp and
+     assets/images/projects/nefin-visualization.webp: these depict
+     applications of the Forest Ecosystem Monitoring Cooperative /
+     University of Vermont.
+   - The Forest Health Atlas figures in assets/js/atlas.js and the state
      outlines in index.html: these come from public third-party sources.
 
 --------------------------------------------------------------------------
