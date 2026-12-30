@@ -99,6 +99,18 @@ button { cursor: pointer; }
 .opening-links a { text-decoration: underline; text-decoration-color: rgb(218 238 157 / .55); transition: color var(--motion-fast) var(--ease-out), text-decoration-color var(--motion-fast) var(--ease-out), text-decoration-thickness var(--motion-fast) var(--ease-out); }
 .opening-links a:hover { color: var(--moss); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .opening :focus-visible { outline-color: var(--moss); }
+/* The headshot sits under the title, beside the introduction, like a byline: no frame, no rounding, its white ground kept.
+   The grids are screen-only, so print keeps the single column it had (and hides the photo). The phone block further down overrides
+   every property set here, so there is no gap between the two layouts at fractional widths such as 760.5 px. */
+.opening-portrait { display: block; width: var(--portrait); height: auto; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; color: var(--canopy); } /* min-height: 0 keeps the 4:5 box if the file fails and its alt text shows */
+@media screen {
+  .opening-copy { --portrait: clamp(120px, 10.3vw, 152px); display: grid; grid-template-columns: var(--portrait) minmax(0, 1fr); grid-template-areas: "name name" "title title" "photo intro" "photo links"; column-gap: clamp(22px, 2vw, 28px); }
+  .opening h1 { grid-area: name; }
+  .profession { grid-area: title; margin-bottom: 26px; }
+  .opening-portrait { grid-area: photo; margin-top: calc(clamp(16px, 1.2vw, 18px) * .42); } /* its top on the cap height of the introduction's first line */
+  .intro { grid-area: intro; max-width: 42ch; } /* 4ch narrower than alone: the same five lines, a fuller last one, and less text over the art */
+  .opening-links { grid-area: links; margin-top: 24px; }
+}
 .art-switch { position: absolute; right: 0; bottom: 40px; display: flex; align-items: center; gap: 18px; }
 .art-label { display: grid; text-align: right; text-shadow: 0 1px 8px #051619; }
 .art-switch a { display: grid; text-decoration: none; }
@@ -546,6 +558,16 @@ button { cursor: pointer; }
   .core-years li:has(+ li.active), .core-years li.active + li { visibility: hidden; }
 }
 
+/* Phones: the photo pairs with the title, which sits beside it on the photo's bottom edge; the introduction runs full width below. */
+@media screen and (max-width: 760px) {
+  .opening-inside { padding-top: 32px; }
+  .opening-copy { --portrait: clamp(96px, 26.7vw, 128px); display: grid; grid-template-columns: var(--portrait) minmax(0, 1fr); grid-template-areas: "name name" "photo title" "intro intro" "links links"; column-gap: 18px; }
+  .opening h1 { grid-area: name; }
+  .opening-portrait { grid-area: photo; margin-top: 22px; }
+  .profession { grid-area: title; align-self: end; margin: 0 0 -6px; }
+  .intro { grid-area: intro; margin-top: 18px; max-width: 46ch; }
+  .opening-links { grid-area: links; margin-top: 24px; }
+}
 @media (max-width: 700px) {
   .pair { display: block; }
   .pair > article + article { margin-top: 64px; }
@@ -588,7 +610,7 @@ button { cursor: pointer; }
 }
 
 @media print {
-  .site-header, .opening-art, .art-switch, .opening-links, .fha-controls, #fha-live, .photo-band, .about-photo, .desk, .closing, .panels, .survey-wide, .survey-inset, .core-cover, .core-front, .core-reader, .viewer { display: none !important; }
+  .site-header, .opening-art, .opening-portrait, .art-switch, .opening-links, .fha-controls, #fha-live, .photo-band, .about-photo, .desk, .closing, .panels, .survey-wide, .survey-inset, .core-cover, .core-front, .core-reader, .viewer { display: none !important; }
   body, .opening, .atlas-lead, .about, .site-footer { background: #fff !important; color: #111 !important; }
   .opening::before, .opening::after, .about::before, .footer-inner::before { display: none; }
   .about-text { grid-column: 2 / -2; margin-top: 0; }
