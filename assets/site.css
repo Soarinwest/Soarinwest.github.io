@@ -7,7 +7,7 @@
 @font-face { font-family: Manrope; src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --canopy: #0a1d20;     /* hero, Atlas lead-in, footer */
   --spruce: #174644;     /* links and active states */
   --paper: #f2f3ee;      /* lichen paper */
@@ -297,7 +297,7 @@ button { cursor: pointer; }
 @media (min-width: 1457px) { .about-photo { grid-column: 2 / 6; justify-self: stretch; width: auto; } }
 /* Beside six paragraphs, the portrait stays in view while they are read, but only where it fits whole below a 24 px
    margin (the margin the About link leaves above it). It is about half the window's width tall up to 1456 px, and
-   589 px from there. ponytail: recompute the two limits if the portrait's shape or the 1240 px grid changes. */
+   589 px from there. Recompute the two limits if the portrait's shape or the 1240 px grid changes. */
 @media (min-width: 761px) and (max-width: 1456px) and (max-aspect-ratio: 37 / 20), (min-width: 1457px) and (min-height: 620px) {
   .about-photo { position: sticky; top: 24px; }
 }
@@ -595,12 +595,15 @@ button { cursor: pointer; }
   .opening *, .atlas-lead *, .site-footer * { color: #111 !important; }
   .opening-inside { min-height: 0; padding-block: 0 24px; }
   .fha-key i, .visits li::before, .core-svg, .roles li::before, #fha-example b::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #fha-panel, figure, .study, .refs li, .basics, .section-head { break-inside: avoid; }
+  #fha-panel, figure, .study, .refs li, .basics, .section-head, .core-sample { break-inside: avoid; }
   h2, h3, .section-head { break-after: avoid; }
-  /* On my own time: each project prints whole where it fits, and its status label stays with its heading, so a label
-     never ends a page alone and a figure never prints under the previous project's text. */
+  /* On my own time: each project prints whole where it fits together with what has to come before it on the page.
+     EcoScience still splits where the section's top padding, its heading and EcoScience are together taller than the
+     printable area (A5, wide margins, or scales from about 130%). Each status label stays with its heading, so a
+     label never ends a page alone and a figure never prints under the previous project's text. */
   .own-grid > article { break-inside: avoid; }
   .own .note { break-after: avoid; }
+  .own { padding-bottom: 0; } /* on its own it could fill a page; the next section's top padding still separates them */
   .basics h2 { break-after: auto; } /* on a wide page it shares a grid row with the list, and that row's avoid would glue .basics to the next section */
   .own-grid { display: block; } /* stacked, as on narrow screens; side by side, a landscape page could print its heading alone */
   .core *, .core *::before, .core *::after { animation: none !important; }

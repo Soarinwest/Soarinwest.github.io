@@ -120,7 +120,7 @@
   // opening or closing click, so quick presses on a control that appeared there still work. The spot is where the press
   // went down, because touch adjustment moves a tap's click onto the nearest control. Keys and assistive technology
   // (which presses with detail 0) neither set nor meet this hold, and a click elsewhere goes through.
-  // ponytail: 500 ms (Windows' default double-click time) and 48 px (a touch target); widen either if a sloppy double tap gets through.
+  // 500 ms (Windows' default double-click time) and 48 px (a touch target); widen either if a sloppy double tap gets through.
   let hold = [0, 0, 0, 0], down = null, at = null;
   document.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; }, true);
   document.addEventListener('mousedown', e => { if (!e.detail) down = null; }, true);
@@ -203,7 +203,7 @@
     } else retire();
   }
   // The announcement is cleared once read, so browsing the dialog finds the alt text once, on the image.
-  // ponytail: 7 s, react-aria's announcer default; a shorter wait needs testing with a real screen reader.
+  // 7 s is react-aria's announcer default; a shorter wait needs testing with a real screen reader.
   let hush;
   const step = d => {
     render(index + d, ms('--motion-standard'));

@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f7f6f0">
   <script>
-    // ponytail: maps old variants of real pages (/art, /Art/, /projects/) to the .html file; add Adobe-era slugs here if any surface.
+    // Maps old variants of real pages (/art, /Art/, /projects/) to the .html file; add Adobe-era slugs here if any surface.
     (function () {
       var p = location.pathname.toLowerCase().replace(/(\.html)?\/*$/, '');
       if (['/art', '/projects', '/research', '/resume'].indexOf(p) > -1 && p + '.html' !== location.pathname) location.replace(p + '.html' + location.hash);
